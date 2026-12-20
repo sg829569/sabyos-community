@@ -1,0 +1,71 @@
+name: Upload SSF2 release assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      win_url:
+        description: Super Smash Flash 2 Windows zip URL
+        required: true
+      linux_url:
+        description: Super Smash Flash 2 Linux tar URL
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view ssf2-1.4.0.1 >/dev/null 2>&1 || \
+            gh release create ssf2-1.4.0.1 \
+              --title 'Super Smash Flash 2 1.4.0.1' \
+              --notes 'Super Smash Flash 2 Beta 1.4.0.1 game files for sabyOS Store (Community tab). Windows AIR build and Linux build with bundled Flash Player.'
+
+  upload:
+    needs: release
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        asset: [win, linux]
+    env:
+      WIN_URL: ${{ inputs.win_url }}
+      LINUX_URL: ${{ inputs.linux_url }}
+      WIN_SHA: 8f527325ce33d8c537b7019b0ac49b7107e6635b23419fd93179f69e16c8cce6
+      LINUX_SHA: 187dd35b521ec4815fd276664d5dcd5eb17157120b6099a98daf3d67ea6548d0
+    steps:
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          if [ "${{ matrix.asset }}" = "win" ]; then
+            URL="$WIN_URL"
+            FILE="SSF2BetaWindows.v.1.4.0.1.portable.zip"
+            SHA="$WIN_SHA"
+          else
+            URL="$LINUX_URL"
+            FILE="SSF2BetaLinux.v1.4.0.1.tar"
+            SHA="$LINUX_SHA"
+          fi
+          echo "Downloading $FILE from $URL"
+          curl -fL --retry 5 --retry-delay 5 --connect-timeout 30 --max-time 3000 -o "out/$FILE" "$URL"
+          echo "$SHA  out/$FILE" | sha256sum -c -
+          ls -l "out/$FILE"
+      - name: Upload asset to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.asset }}" = "win" ]; then
+            FILE="out/SSF2BetaWindows.v.1.4.0.1.portable.zip"
+          else
+            FILE="out/SSF2BetaLinux.v1.4.0.1.tar"
+          fi
+          gh release upload ssf2-1.4.0.1 "$FILE" --clobber
