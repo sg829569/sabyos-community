@@ -64,8 +64,12 @@ To update an app, edit its folder, run `python3 tools/build_index.py`, and open 
 | `flatpak` | Flathub app id, for example `org.gimp.GIMP` | No | Flathub |
 | `deb` | `https://...` link to a `.deb` file, or `files/name.deb` | Yes | External HTTPS host or `apps/<id>/files/` |
 | `appimage` | `https://...` link to an AppImage, or `files/name.AppImage` | Yes | External HTTPS host or `apps/<id>/files/` |
+| `ssf2` | `https://...` link to the Super Smash Flash 2 Windows AIR zip | Yes | GitHub Release of this repo (or other HTTPS host) |
+| `ssf2-linux` | `https://...` link to the Super Smash Flash 2 Linux tar | Yes | GitHub Release of this repo (or other HTTPS host) |
 
 For `files/` links, keep the file under 90 MB. `tools/build_index.py` changes `files/name` into the full GitHub raw HTTPS link in `index.json`. For larger files (over 90 MB), upload the file to a GitHub Release or another permanent HTTPS host that needs no login, and put that HTTPS link in `ref`. Do not use a host that deletes files after a short time.
+
+The `ssf2` and `ssf2-linux` kinds are for Super Smash Flash 2. Their files are large, so they are stored in the [Releases](../../releases) page of this repository. `ssf2` installs the Windows AIR build to `/opt/ssf2-win` and runs it with Wine 11. `ssf2-linux` installs the Linux build with the bundled Flash Player to `/opt/ssf2-linux`. Store downloads the file over HTTPS, checks the SHA-256, then installs it and adds a Start menu launcher.
 
 Get the SHA-256 value with:
 
@@ -100,9 +104,9 @@ The value must be 64 lowercase hex characters. Store downloads the file over HTT
 | `id` | Yes | Lowercase letters, numbers, `.`, `_`, `+`, `-`. 2 to 81 characters. Must match the folder name. |
 | `name` | Yes | App name, up to 80 characters. |
 | `description` | Yes | Short description, up to 240 characters. |
-| `kind` | Yes | `apt`, `flatpak`, `deb` or `appimage`. |
+| `kind` | Yes | `apt`, `flatpak`, `deb`, `appimage`, `ssf2` or `ssf2-linux`. |
 | `ref` | Yes | Package name, Flatpak id, HTTPS link, or `files/<filename>`. |
-| `sha256` | For `deb` and `appimage` | 64 lowercase hex characters. |
+| `sha256` | For `deb`, `appimage`, `ssf2` and `ssf2-linux` | 64 lowercase hex characters. |
 | `author` | Yes | Your name or GitHub username, up to 60 characters. |
 | `category` | Yes | `Apps`, `Games`, `Creativity`, `Developer` or `System`. |
 | `homepage` | Recommended | Project page or source code link. Must start with `https://`. |
