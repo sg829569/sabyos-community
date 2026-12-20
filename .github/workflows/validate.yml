@@ -1,0 +1,20 @@
+name: Validate community index
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate index.json
+        run: python3 tools/validate.py index.json
+      - name: Check JSON syntax
+        run: python3 -m json.tool index.json >/dev/null

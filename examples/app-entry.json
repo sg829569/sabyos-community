@@ -1,0 +1,15 @@
+{
+  "id": "example-app",
+  "name": "Example App",
+  "description": "An example community app entry. Replace every field with your app.",
+  "kind": "appimage",
+  "ref": "https://example.org/downloads/example-app-1.0-x86_64.AppImage",
+  "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "author": "your-github-name",
+  "category": "Apps",
+  "homepage": "https://github.com/your-name/example-app",
+  "license": "GPL-3.0-or-later",
+  "version": "1.0",
+  "size": "45 MB",
+  "icon": "application-x-executable"
+}
