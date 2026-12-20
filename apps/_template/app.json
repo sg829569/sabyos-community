@@ -1,0 +1,15 @@
+{
+  "id": "your-app-id",
+  "name": "Your App Name",
+  "description": "One short sentence about your app, up to 240 characters.",
+  "kind": "appimage",
+  "ref": "files/your-app-1.0-x86_64.AppImage",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "author": "your-github-name",
+  "category": "Apps",
+  "homepage": "https://github.com/your-name/your-app",
+  "license": "MIT",
+  "version": "1.0",
+  "size": "45 MB",
+  "icon": "application-x-executable"
+}

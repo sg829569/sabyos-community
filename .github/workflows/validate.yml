@@ -1,4 +1,4 @@
-name: Validate community index
+name: Validate community apps
 
 on:
   push:
@@ -14,7 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate index.json
-        run: python3 tools/validate.py index.json
+      - name: Validate app folders
+        run: python3 tools/validate.py
+      - name: Check index.json is up to date
+        run: python3 tools/build_index.py --check
       - name: Check JSON syntax
         run: python3 -m json.tool index.json >/dev/null
