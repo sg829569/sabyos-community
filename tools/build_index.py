@@ -57,7 +57,7 @@ def validate_entry(app, folder_name=None):
     elif kind == "flatpak":
         if not FLATPAK_RE.match(ref):
             errors.append(where + ": bad Flatpak app id")
-    elif kind in ("deb", "appimage"):
+    elif kind in ("deb", "appimage", "ssf2", "ssf2-linux"):
         sha = app.get("sha256")
         if not isinstance(sha, str) or not SHA_RE.match(sha):
             errors.append(where + ": sha256 must be 64 lowercase hex characters")
@@ -74,7 +74,7 @@ def validate_entry(app, folder_name=None):
                 elif target.stat().st_size >= 90 * 1024 * 1024:
                     errors.append(where + ": file is 90 MB or larger; use a release link instead")
     else:
-        errors.append(where + ": kind must be apt, flatpak, deb or appimage")
+        errors.append(where + ": kind must be apt, flatpak, deb, appimage, ssf2 or ssf2-linux")
     return errors
 
 
@@ -111,7 +111,7 @@ def load_apps():
         for key in FIELDS:
             if key in app and app[key] not in (None, ""):
                 entry[key] = app[key]
-        if entry.get("kind") in ("deb", "appimage") and entry["ref"].startswith("files/"):
+        if entry.get("kind") in ("deb", "appimage", "ssf2", "ssf2-linux") and entry["ref"].startswith("files/"):
             entry["ref"] = "%s/%s/%s" % (RAW_BASE, folder.name, entry["ref"])
         entries.append(entry)
     return entries, errors
