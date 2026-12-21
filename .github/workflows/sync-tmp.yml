@@ -1,0 +1,31 @@
+name: Sync community files (temp)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Tar.gz URL
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply files
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          curl -fsSL --retry 3 -o /tmp/sync.tgz "$URL"
+          rm -rf /tmp/sync && mkdir -p /tmp/sync
+          tar -xzf /tmp/sync.tgz -C /tmp/sync
+          cp -a /tmp/sync/. .
+          git config user.name "sabyOS Bot"
+          git config user.email "sabyos-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Support screenshots and long_description in community app entries"
+          git push
