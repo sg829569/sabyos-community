@@ -41,7 +41,7 @@ sabyos-community/
 | `apps/<id>/README.md` | App page: what it does, source link, license, build steps | Yes |
 | `apps/<id>/files/` | Small `.deb` or AppImage files, if you do not use an external link | Only when `ref` starts with `files/` |
 | `apps/<id>/icon.png` | 256x256 PNG icon for the GitHub page (Store uses the `icon` field) | No |
-| `apps/<id>/screenshots/` | 1 to 4 PNG or JPG screenshots | No |
+| `apps/<id>/screenshots/` | 1 to 4 PNG or JPG screenshots (put them in the `screenshots` list in `app.json`) | No |
 | `index.json` | The list that sabyOS Store downloads. It is built from `app.json` files | Auto-generated |
 
 ## How to upload an app
@@ -86,6 +86,8 @@ The value must be 64 lowercase hex characters. Store downloads the file over HTT
   "id": "my-app",
   "name": "My App",
   "description": "A short description of my app.",
+  "long_description": "A longer text about my app for the Store details page.",
+  "screenshots": ["screenshots/main.png", "screenshots/settings.png"],
   "kind": "appimage",
   "ref": "https://example.org/my-app-1.0-x86_64.AppImage",
   "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
@@ -104,6 +106,8 @@ The value must be 64 lowercase hex characters. Store downloads the file over HTT
 | `id` | Yes | Lowercase letters, numbers, `.`, `_`, `+`, `-`. 2 to 81 characters. Must match the folder name. |
 | `name` | Yes | App name, up to 80 characters. |
 | `description` | Yes | Short description, up to 240 characters. |
+| `long_description` | Optional | Longer description for the Store details page, up to 4000 characters. |
+| `screenshots` | Optional | List of 1 to 4 screenshots for the Store details page: `screenshots/<file>.png` or `.jpg` files in your app folder (each under 3 MB), or `https://` image links. Store shows them when a user clicks your app. |
 | `kind` | Yes | `apt`, `flatpak`, `deb`, `appimage`, `ssf2` or `ssf2-linux`. |
 | `ref` | Yes | Package name, Flatpak id, HTTPS link, or `files/<filename>`. |
 | `sha256` | For `deb`, `appimage`, `ssf2` and `ssf2-linux` | 64 lowercase hex characters. |

@@ -15,9 +15,12 @@ PKG_RE = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
 FLATPAK_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]*$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 ICON_RE = re.compile(r"^[A-Za-z0-9._+-]+$")
+SHOT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.(png|jpg|jpeg)$", re.I)
+MAX_SHOTS = 4
 CATEGORIES = {"Apps", "Games", "Creativity", "Developer", "System"}
-FIELDS = ("id", "name", "description", "kind", "ref", "sha256", "author",
-          "category", "homepage", "license", "version", "size", "icon")
+FIELDS = ("id", "name", "description", "long_description", "kind", "ref", "sha256",
+          "author", "category", "homepage", "license", "version", "size", "icon",
+          "screenshots")
 
 
 def validate_entry(app, folder_name=None):
@@ -47,6 +50,32 @@ def validate_entry(app, folder_name=None):
     icon = app.get("icon")
     if icon is not None and (not isinstance(icon, str) or not ICON_RE.match(icon)):
         errors.append(where + ": bad icon name")
+    long_desc = app.get("long_description")
+    if long_desc is not None and (not isinstance(long_desc, str) or len(long_desc) > 4000):
+        errors.append(where + ": long_description must be text up to 4000 characters")
+    shots = app.get("screenshots")
+    if shots is not None:
+        if not isinstance(shots, list) or len(shots) > MAX_SHOTS:
+            errors.append(where + ": screenshots must be a list of 1 to 4 image links or screenshots/<file> names")
+        else:
+            for index, shot in enumerate(shots, 1):
+                if not isinstance(shot, str) or not shot.strip():
+                    errors.append(where + ": screenshot %d must be a text link" % index)
+                elif shot.startswith("https://"):
+                    if len(shot) > 500:
+                        errors.append(where + ": screenshot %d link is too long" % index)
+                elif shot.startswith("screenshots/"):
+                    rel = shot[len("screenshots/"):]
+                    if "/" in rel or ".." in rel or not SHOT_RE.match(rel):
+                        errors.append(where + ": bad screenshots/ path: " + shot)
+                    elif folder_name is not None:
+                        target = APPS / folder_name / "screenshots" / rel
+                        if not target.is_file():
+                            errors.append(where + ": screenshot file not found: " + str(target.relative_to(ROOT)))
+                        elif target.stat().st_size >= 3 * 1024 * 1024:
+                            errors.append(where + ": screenshot is 3 MB or larger: " + shot)
+                else:
+                    errors.append(where + ": screenshot %d must start with https:// or screenshots/" % index)
     kind = app.get("kind")
     ref = app.get("ref")
     if not isinstance(ref, str) or not ref.strip():
@@ -113,6 +142,13 @@ def load_apps():
                 entry[key] = app[key]
         if entry.get("kind") in ("deb", "appimage", "ssf2", "ssf2-linux") and entry["ref"].startswith("files/"):
             entry["ref"] = "%s/%s/%s" % (RAW_BASE, folder.name, entry["ref"])
+        if isinstance(entry.get("screenshots"), list):
+            resolved = []
+            for shot in entry["screenshots"]:
+                if isinstance(shot, str) and shot.startswith("screenshots/"):
+                    shot = "%s/%s/%s" % (RAW_BASE, folder.name, shot)
+                resolved.append(shot)
+            entry["screenshots"] = resolved
         entries.append(entry)
     return entries, errors
 

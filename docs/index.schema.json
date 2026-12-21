@@ -17,6 +17,11 @@
           "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._+-]{1,80}$"},
           "name": {"type": "string", "minLength": 1, "maxLength": 80},
           "description": {"type": "string", "minLength": 1, "maxLength": 240},
+          "long_description": {"type": "string", "maxLength": 4000},
+          "screenshots": {
+            "type": "array", "maxItems": 4,
+            "items": {"type": "string", "pattern": "^https://", "maxLength": 500}
+          },
           "kind": {"enum": ["apt", "flatpak", "deb", "appimage", "ssf2", "ssf2-linux"]},
           "ref": {"type": "string", "minLength": 1},
           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
