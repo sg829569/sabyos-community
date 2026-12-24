@@ -1,0 +1,16 @@
+{
+  "id": "sabyos-media",
+  "name": "sabyOS Media (image, audio and video viewer)",
+  "description": "A light viewer for pictures, music and videos. Shows PNG, JPEG, GIF, WebP, BMP, TIFF and SVG images, and plays audio and video files with FFmpeg.",
+  "long_description": "sabyOS Media is a small, fast viewer for pictures, music and videos. Open a file or drag it into the window. The file list shows all media files in the same folder.\n\nPictures: PNG, JPEG, GIF, WebP, BMP, TIFF, ICO and SVG. Fit to window, zoom with the mouse wheel, rotate, and move to the next or previous file.\n\nAudio: MP3, OGG, Opus, FLAC, WAV, M4A, AAC and more. Pause, resume, stop and move in the track.\n\nVideo: MP4, MKV, WebM, AVI, MOV, WMV, FLV and OGV. The video shows inside the viewer window when the graphics driver allows it, or in its own small window.\n\nIt is part of the sabyOS live desktop. In the installer, tick \"sabyOS Media\" on the Apps and features page to keep it in the installed system. The package is one Python file and uses Qt and FFmpeg, which are already in sabyOS.",
+  "kind": "deb",
+  "ref": "files/sabyos-media_1.6.0_all.deb",
+  "sha256": "97734687889f713759d564495a4c9e3a01a0581c2e45ea92aa6f3ee5da1bb365",
+  "author": "sabyOS",
+  "category": "Apps",
+  "homepage": "https://github.com/sg829569/sabyos",
+  "license": "GPL-3.0-or-later",
+  "version": "1.6.0",
+  "size": "36 KB (uses FFmpeg, already in sabyOS)",
+  "icon": "sabyos-media"
+}

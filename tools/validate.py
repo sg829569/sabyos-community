@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate every apps/<id>/ folder, its app.json and README.md."""
+"""Validate every apps/<id>/ folder and every themes/<id>/ folder."""
 import sys
 from pathlib import Path
 
@@ -9,12 +9,14 @@ import build_index
 
 def main():
     entries, errors = build_index.load_apps()
+    themes, theme_errors = build_index.load_themes()
+    errors = errors + theme_errors
     if errors:
-        print("Invalid sabyOS Community apps:")
+        print("Invalid sabyOS Community apps or themes:")
         for error in errors:
             print(" - " + error)
         return 1
-    print("All app folders are valid: %d app(s)." % len(entries))
+    print("All app and theme folders are valid: %d app(s), %d theme(s)." % (len(entries), len(themes)))
     return 0
 
 

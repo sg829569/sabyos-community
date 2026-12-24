@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "ocean-blue",
+  "name": "Ocean Blue",
+  "description": "Cool deep-blue theme with cyan accents and a calm ocean wallpaper.",
+  "long_description": "Ocean Blue changes the sabyOS greens to deep navy and cyan. It keeps the saby-green base layout and icons, and adds a soft ocean wallpaper. Use it as it is, or copy it and change the colors to make your own.",
+  "author": "sabyOS",
+  "version": "1.0",
+  "base": "saby-green",
+  "accent": "#38bdf8",
+  "background": "#071521",
+  "text": "#e6f4ff",
+  "panel_bg": "#0b2236",
+  "wallpaper": {
+    "file": "wallpaper.png",
+    "sha256": "5cf54cf7096d35fe8437d26c634f1ae2b519541b4176dd3564d441dccee93816"
+  },
+  "preview": {
+    "file": "preview.jpg",
+    "sha256": "22227069963ec0770cf3ef5c3dbc54d28d510df78b6c65cb0646c4bb99c03e6e"
+  }
+}

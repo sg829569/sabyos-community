@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "sunset-amber",
+  "name": "Sunset Amber",
+  "description": "Warm amber and orange theme with a sunset wallpaper. Built on the Dex Pink base.",
+  "long_description": "Sunset Amber uses warm orange accents, dark brown panels and a sunset wallpaper. It is built on the dex-pink base. The colors are only a starting point: download it, change the colors and share your version.",
+  "author": "sabyOS",
+  "version": "1.0",
+  "base": "dex-pink",
+  "accent": "#ffb347",
+  "background": "#1c0f0a",
+  "text": "#ffead6",
+  "panel_bg": "#2a160d",
+  "wallpaper": {
+    "file": "wallpaper.png",
+    "sha256": "9d5da71aa498f6ea1b08b022ea6f05d435dcfa6d776fe7d06daae2cff84196c0"
+  },
+  "preview": {
+    "file": "preview.jpg",
+    "sha256": "ca7eb909603424dc0deb2261c0f04b8f787bf2356715997c5c53cea1aa4dc6c7"
+  }
+}

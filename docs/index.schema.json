@@ -2,57 +2,254 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "sabyOS Community index",
   "type": "object",
-  "required": ["schema", "apps"],
+  "required": [
+    "schema",
+    "apps",
+    "themes"
+  ],
   "properties": {
-    "schema": {"const": 1},
-    "name": {"type": "string"},
-    "updated": {"type": "string"},
-    "repository": {"type": "string"},
+    "schema": {
+      "const": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
     "apps": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "description", "kind", "ref", "author", "category"],
+        "required": [
+          "id",
+          "name",
+          "description",
+          "kind",
+          "ref",
+          "author",
+          "category"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._+-]{1,80}$"},
-          "name": {"type": "string", "minLength": 1, "maxLength": 80},
-          "description": {"type": "string", "minLength": 1, "maxLength": 240},
-          "long_description": {"type": "string", "maxLength": 4000},
-          "screenshots": {
-            "type": "array", "maxItems": 4,
-            "items": {"type": "string", "pattern": "^https://", "maxLength": 500}
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._+-]{1,80}$"
           },
-          "kind": {"enum": ["apt", "flatpak", "deb", "appimage", "ssf2", "ssf2-linux"]},
-          "ref": {"type": "string", "minLength": 1},
-          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-          "author": {"type": "string", "minLength": 1, "maxLength": 60},
-          "category": {"enum": ["Apps", "Games", "Creativity", "Developer", "System"]},
-          "homepage": {"type": "string", "pattern": "^https://"},
-          "license": {"type": "string"},
-          "version": {"type": "string"},
-          "size": {"type": "string"},
-          "icon": {"type": "string", "pattern": "^[A-Za-z0-9._+-]+$"}
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "long_description": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "screenshots": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "pattern": "^https://",
+              "maxLength": 500
+            }
+          },
+          "kind": {
+            "enum": [
+              "apt",
+              "flatpak",
+              "deb",
+              "appimage",
+              "ssf2",
+              "ssf2-linux"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "category": {
+            "enum": [
+              "Apps",
+              "Games",
+              "Creativity",
+              "Developer",
+              "System"
+            ]
+          },
+          "homepage": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "license": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._+-]+$"
+          }
         },
         "allOf": [
           {
-            "if": {"properties": {"kind": {"enum": ["deb", "appimage"]}}},
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "deb",
+                    "appimage"
+                  ]
+                }
+              }
+            },
             "then": {
-              "required": ["sha256"],
-              "properties": {"ref": {"pattern": "^https://"}}
+              "required": [
+                "sha256"
+              ],
+              "properties": {
+                "ref": {
+                  "pattern": "^https://"
+                }
+              }
             }
           },
           {
-            "if": {"properties": {"kind": {"enum": ["ssf2", "ssf2-linux"]}}},
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "ssf2",
+                    "ssf2-linux"
+                  ]
+                }
+              }
+            },
             "then": {
-              "required": ["sha256"],
-              "properties": {"ref": {"pattern": "^(https://|files/)"}}
+              "required": [
+                "sha256"
+              ],
+              "properties": {
+                "ref": {
+                  "pattern": "^(https://|files/)"
+                }
+              }
             }
           },
           {
-            "if": {"properties": {"kind": {"const": "apt"}}},
-            "then": {"properties": {"ref": {"pattern": "^[a-z0-9][a-z0-9+.-]+$"}}}
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "apt"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "ref": {
+                  "pattern": "^[a-z0-9][a-z0-9+.-]+$"
+                }
+              }
+            }
           }
         ]
+      }
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "author",
+          "base",
+          "accent",
+          "background",
+          "text",
+          "manifest",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._+-]{1,48}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "long_description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "base": {
+            "enum": [
+              "saby-green",
+              "dex-pink"
+            ]
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "background": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "manifest": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "preview": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
       }
     }
   }

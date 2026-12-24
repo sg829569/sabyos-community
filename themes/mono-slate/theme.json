@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "mono-slate",
+  "name": "Mono Slate",
+  "description": "A quiet grey theme with light slate accents for people who like no bright colors.",
+  "long_description": "Mono Slate removes the bright green accent and uses light grey on dark slate. It is easy on the eyes at night and good for work. Built on the saby-green base.",
+  "author": "sabyOS",
+  "version": "1.0",
+  "base": "saby-green",
+  "accent": "#cbd5e1",
+  "background": "#14161a",
+  "text": "#e5e7eb",
+  "panel_bg": "#1d2025",
+  "wallpaper": {
+    "file": "wallpaper.png",
+    "sha256": "247785c62af755cd9a7d127d359c847ca384f8bcf21729f4fa89c754ae1d0e9f"
+  },
+  "preview": {
+    "file": "preview.jpg",
+    "sha256": "3b274d242ca939b62af59bb81049508c4c9c74216c5e3a6410186567650368bf"
+  }
+}
